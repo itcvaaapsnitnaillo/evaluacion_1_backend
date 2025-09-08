@@ -1,0 +1,53 @@
+const buscador_productos = document.querySelector("#buscador_productos")
+const catalogo= document.querySelector("#catalogo_de_productos")
+
+
+function buscar_productos(query){
+    fetch(`/dispositivos/api/?q=${query}`)
+    .then(response =>{
+        if(!response.ok ){
+            throw new Error('Network response was not ok');
+        }
+        return response.json(); // Convierte la respuesta a JSON
+    })
+    .then(data=>{
+        tabla = ""
+        catalogo.innerHTML = ""
+
+        data.forEach(dato => {
+            tabla = tabla + `<tr>
+                                <td>${dato.nombre}</td>
+                                <td>${dato.N_serie}</td>
+                                <td>${dato.zona}</td>
+
+                            </tr>`
+
+        });
+        catalogo.innerHTML = tabla
+
+    })
+}
+
+buscador_productos.addEventListener("input", function(producto){
+    console.log(this.value)
+    buscar_productos(this.value)
+})
+
+function mostrar_alertas(){
+  const url = '/dispositivos/api/alertas/';
+fetch(url)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('La respuesta de la red no fue correcta');
+      }
+      return response.json();
+    })
+    .then(data => {
+      console.log('Datos recibidos:', data);
+
+    })
+    .catch(error => {
+      console.error('Hubo un problema con la petición:', error);
+    });}
+
+    mostrar_alertas()

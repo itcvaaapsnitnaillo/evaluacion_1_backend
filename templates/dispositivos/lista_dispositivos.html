@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ user.profile.organization.name }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<div class="container">
+    <div class="row">
+        <div class="col contenido" style="border: solid blue;" >
+
+            <div class="row buscador">
+                <input id="buscador_productos" type="text">
+            </div>
+            <div class="row tabla">
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th scope="col">producto</th>
+                                <th scope="col">numero de serie</th>
+                                <th scope="col">zona</th>
+                            </tr>
+                        </thead>
+                        <tbody id="catalogo_de_productos"></tbody>
+                    </table>
+            </div>
+
+        </div>
+        <div class="col alertas" style="border: solid red;"></div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="{% static 'dispositivos/control_listas.js' %}"></script>
+<script>console.log("aa")</script>
+</body>
+</html>
+
+<!--
+<h2>Panel de Dispositivos</h2>
+<p>¡Bienvenido, {{ user.username }}! Has iniciado sesión correctamente.</p>
+<p>Tu organización es: {{ user.profile.organization.name }}</p>
+
+<h3>Lista de Dispositivos de tu Organización:</h3>
+<ul>
+    {% for dispositivo in dispositivos %}
+        <li>{{ dispositivo.N_serial }} - {{ dispositivo.FK_Product.name }}</li>
+    {% empty %}
+        <li>No hay dispositivos registrados para tu organización.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'logout' %}">Cerrar Sesión</a>
+-->
