@@ -19,9 +19,33 @@ from django.urls import path, include
 from dispositivos import views as dispositivos_views
 
 
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('accounts/', include('django.contrib.auth.urls')),
-        path('dispositivos/api/', dispositivos_views.api_dispositivos, name='api_dispositivos'), # esta es la del JS
-    path('', include('dispositivos.urls')),
-]
+n = 1
+if n == 1:
+    urlpatterns = [
+        path('admin/', admin.site.urls),
+        path('accounts/', include('django.contrib.auth.urls')),
+        path('dispositivos/api/', dispositivos_views.api_dispositivos, name='api_dispositivos'),  # esta es la del JS
+        path('', include('dispositivos.urls')),
+    ]
+
+
+if n == 2:
+    from django.contrib.auth import views as auth_views
+    urlpatterns = [
+        path('admin/', admin.site.urls),
+        path('accounts/login/', auth_views.LoginView.as_view(), name='login'),
+        path('accounts/logout/', auth_views.LogoutView.as_view(), name='logout'),
+
+        # Esta línea es la única que necesitas para los dispositivos
+        path('', include('dispositivos.urls')),
+    ]
+
+if n == 3:
+    from django.contrib import admin
+    from django.urls import path, include
+
+    urlpatterns = [
+        path('admin/', admin.site.urls),
+        path('accounts/', include('django.contrib.auth.urls')),
+        path('', include('dispositivos.urls')),
+    ]

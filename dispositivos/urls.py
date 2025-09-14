@@ -21,6 +21,7 @@ from . import views
 urlpatterns = [
 
     path('dispositivos/', views.lista_dispositivos, name='lista_dispositivos'),
+    path('api/dispositivos/', views.api_dispositivos, name= 'lista_filtrada_dispositivos'),
     path('api/alertas/', views.alertas, name='alertas'),
 
 ]
