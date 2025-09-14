@@ -1,0 +1,225 @@
+
+from dispositivos.models import Zone, Organization, Alert, Category, Product, Device, Measurement, Profile
+
+Zone.objects.create(name="edificio_A")
+Zone.objects.create(name="edificio_b")
+Zone.objects.create(name="hogar_de_juan")
+Zone.objects.create(name="sector_9")
+
+
+Organization.objects.create(name= "equipo alfa buena maravilla onda dinamita escuadron lobo")
+Organization.objects.create(name= "los hombres de negro")
+Organization.objects.create(name= "MNU")
+
+
+Category.objects.create(name= "equipo medico")
+Category.objects.create(name= "elementos de oficina")
+Category.objects.create(name= "transporte")
+Category.objects.create(name= "audio visual")
+Category.objects.create(name= "elementos de cosina")
+Category.objects.create(name= "contenedor especializado")
+Category.objects.create(name= "equipo de oftalmologia")
+
+
+Product.objects.create(name= "neuralizador gigante")
+Product.objects.create(name= "teletransportador")
+Product.objects.create(name= "maquina de expreso")
+Product.objects.create(name= "escáner para autopsias")
+Product.objects.create(name= "escaner de ADN")
+Product.objects.create(name= "congelador para material patogeno")
+Product.objects.create(name= "Sony Trinitron")
+Product.objects.create(name= "Wurlitzer 1015N")
+
+Product.objects.get(name= "neuralizador gigante").Category.add(Category.objects.get(name = "equipo medico"))
+Product.objects.get(name= "neuralizador gigante").Category.add(Category.objects.get(name = "equipo de oftalmologia"))
+Product.objects.get(name= "teletransportador").Category.add(Category.objects.get(name= "elementos de oficina"), Category.objects.get(name= "transporte"))
+Product.objects.get(name= "maquina de expreso").Category.add(Category.objects.get(name= "elementos de oficina"), Category.objects.get(name= "elementos de cosina"))
+Product.objects.get(name= "escáner para autopsias").Category.add(Category.objects.get(name= "equipo medico"))
+Product.objects.get(name= "escaner de ADN").Category.add(Category.objects.get(name= "equipo medico"))
+Product.objects.get(name= "congelador para material patogeno").Category.add(Category.objects.get(name= "equipo medico"), Category.objects.get(name= "elementos de cosina"), Category.objects.get(name= "contenedor especializado"))
+Product.objects.get(name= "Sony Trinitron").Category.add(Category.objects.get(name= "audio visual"))
+Product.objects.get(name= "Wurlitzer 1015N").Category.add(Category.objects.get(name= "audio visual"))
+
+# --- Inserciones de Alertas Anteriores (Historial) ---
+# Alert.objects.create(FK_product= Product.objects.get(name= "neuralizador gigante"), message= "optimas condiciones", min = 500000000.00, max = 1000000000)
+# Alert.objects.create(FK_product= Product.objects.get(name= "neuralizador gigante"), message= "alerta amarilla", min = 1000000000.01, max = 4000000000)
+# Alert.objects.create(FK_product= Product.objects.get(name= "neuralizador gigante"), message= "alerta roja", min = 4000000000.01, max = 8000000000)
+# Alert.objects.create(FK_product= Product.objects.get(name= "teletransportador"), message= "optimas condiciones", min = 1000000, max =1500000 )
+# Alert.objects.create(FK_product= Product.objects.get(name= "teletransportador"), message= "alerta amarilla", min = 1500000.01, max =2000000 )
+# Alert.objects.create(FK_product= Product.objects.get(name= "teletransportador"), message= "alerta roja", min = 2000000.01, max =3000000 )
+# Alert.objects.create(FK_product= Product.objects.get(name= "maquina de expreso"), message= "optimas condiciones", min = 0.80 , max = 1.40)
+# Alert.objects.create(FK_product= Product.objects.get(name= "maquina de expreso"), message= "alerta amarilla", min = 1.41, max = 1.80 )
+# Alert.objects.create(FK_product= Product.objects.get(name= "maquina de expreso"), message= "alerta roja", min = 1.81 , max = 2.4)
+# Alert.objects.create(FK_product= Product.objects.get(name= "escáner para autopsias"), message= "optimas condiciones", min = 5 , max = 20)
+# Alert.objects.create(FK_product= Product.objects.get(name= "escáner para autopsias"), message= "alerta amarilla", min = 20.01 , max = 25.00 )
+# Alert.objects.create(FK_product= Product.objects.get(name= "escáner para autopsias"), message= "alerta roja", min = 25.01, max = 30)
+# Alert.objects.create(FK_product= Product.objects.get(name= "escaner de ADN"), message= "optimas condiciones", min = 0.50 , max = 1.00)
+# Alert.objects.create(FK_product= Product.objects.get(name= "escaner de ADN"), message= "alerta amarilla", min = 1.01 , max = 2.00 )
+# Alert.objects.create(FK_product= Product.objects.get(name= "escaner de ADN"), message= "alerta roja", min = 2.01 , max = 4.00)
+# Alert.objects.create(FK_product= Product.objects.get(name= "congelador para material patogeno"), message= "optimas condiciones", min = 0.80 , max = 1.7)
+# Alert.objects.create(FK_product= Product.objects.get(name= "congelador para material patogeno"), message= "alerta amarilla", min = 1.71 , max = 2.30)
+# Alert.objects.create(FK_product= Product.objects.get(name= "congelador para material patogeno"), message= "alerta roja", min = 2.31 , max = 3.5 )
+# Alert.objects.create(FK_product= Product.objects.get(name= "Sony Trinitron"), message= "optimas condiciones", min = 0.15 , max = 0.35)
+# Alert.objects.create(FK_product= Product.objects.get(name= "Sony Trinitron"), message= "alerta amarilla", min = 0.36 , max = 0.45)
+# Alert.objects.create(FK_product= Product.objects.get(name= "Sony Trinitron"), message= "alerta roja", min =0.46 , max = 0.55)
+# Alert.objects.create(FK_product= Product.objects.get(name= "Wurlitzer 1015N"), message= "optimas condiciones", min = 2.00 , max = 2.50)
+# Alert.objects.create(FK_product= Product.objects.get(name= "Wurlitzer 1015N"), message= "alerta amarilla", min = 2.51 , max = 3.00)
+# Alert.objects.create(FK_product= Product.objects.get(name= "Wurlitzer 1015N"), message= "alerta roja", min = 3.01, max = 4.00)
+
+# 'neuralizador gigante'
+product_neuralizador = Product.objects.get(name="neuralizador gigante")
+Alert.objects.create(FK_product=product_neuralizador, message="debajo de la media", min=0.00, max=500000000.00)
+Alert.objects.create(FK_product=product_neuralizador, message="Media", min=1000000000.00, max=4000000000.00)
+Alert.objects.create(FK_product=product_neuralizador, message="Alta", min=4000000000.01, max=8000000000.00)
+Alert.objects.create(FK_product=product_neuralizador, message="Grave", min=8000000000.01, max=99999999999.99)
+
+# 'teletransportador'
+product_teletransportador = Product.objects.get(name="teletransportador")
+Alert.objects.create(FK_product=product_teletransportador, message="debajo de la media", min=0.00, max=1000000.00)
+Alert.objects.create(FK_product=product_teletransportador, message="Media", min=1500000.00, max=2000000.00)
+Alert.objects.create(FK_product=product_teletransportador, message="Alta", min=2000000.01, max=3000000.00)
+Alert.objects.create(FK_product=product_teletransportador, message="Grave", min=3000000.01, max=99999999999.99)
+
+# 'maquina de expreso'
+product_expresso = Product.objects.get(name="maquina de expreso")
+Alert.objects.create(FK_product=product_expresso, message="debajo de la media", min=0.00, max=0.80)
+Alert.objects.create(FK_product=product_expresso, message="Media", min=1.40, max=1.80)
+Alert.objects.create(FK_product=product_expresso, message="Alta", min=1.81, max=2.40)
+Alert.objects.create(FK_product=product_expresso, message="Grave", min=2.41, max=99999999999.99)
+
+# 'escáner para autopsias'
+product_autopsias = Product.objects.get(name="escáner para autopsias")
+Alert.objects.create(FK_product=product_autopsias, message="debajo de la media", min=0.00, max=5.00)
+Alert.objects.create(FK_product=product_autopsias, message="Media", min=20.00, max=25.00)
+Alert.objects.create(FK_product=product_autopsias, message="Alta", min=25.01, max=30.00)
+Alert.objects.create(FK_product=product_autopsias, message="Grave", min=30.01, max=99999999999.99)
+
+# 'escaner de ADN'
+product_adn = Product.objects.get(name="escaner de ADN")
+Alert.objects.create(FK_product=product_adn, message="debajo de la media", min=0.00, max=0.50)
+Alert.objects.create(FK_product=product_adn, message="Media", min=1.00, max=2.00)
+Alert.objects.create(FK_product=product_adn, message="Alta", min=2.01, max=4.00)
+Alert.objects.create(FK_product=product_adn, message="Grave", min=4.01, max=99999999999.99)
+
+# 'congelador para material patogeno'
+product_congelador = Product.objects.get(name="congelador para material patogeno")
+Alert.objects.create(FK_product=product_congelador, message="debajo de la media", min=0.00, max=0.80)
+Alert.objects.create(FK_product=product_congelador, message="Media", min=1.70, max=2.30)
+Alert.objects.create(FK_product=product_congelador, message="Alta", min=2.31, max=3.50)
+Alert.objects.create(FK_product=product_congelador, message="Grave", min=3.51, max=99999999999.99)
+
+# 'Sony Trinitron'
+product_trinitron = Product.objects.get(name="Sony Trinitron")
+Alert.objects.create(FK_product=product_trinitron, message="debajo de la media", min=0.00, max=0.15)
+Alert.objects.create(FK_product=product_trinitron, message="Media", min=0.35, max=0.45)
+Alert.objects.create(FK_product=product_trinitron, message="Alta", min=0.46, max=0.55)
+Alert.objects.create(FK_product=product_trinitron, message="Grave", min=0.56, max=99999999999.99)
+
+# 'Wurlitzer 1015N'
+product_wurlitzer = Product.objects.get(name="Wurlitzer 1015N")
+Alert.objects.create(FK_product=product_wurlitzer, message="debajo de la media", min=0.00, max=2.00)
+Alert.objects.create(FK_product=product_wurlitzer, message="Media", min=2.50, max=3.00)
+Alert.objects.create(FK_product=product_wurlitzer, message="Alta", min=3.01, max=4.00)
+Alert.objects.create(FK_product=product_wurlitzer, message="Grave", min=4.01, max=99999999999.99)
+
+
+
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_A"), FK_Product= Product.objects.get(name= "neuralizador gigante"), N_serial= "AB0025")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_A"), FK_Product= Product.objects.get(name= "neuralizador gigante"), N_serial= "AB0026")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_b"), FK_Product= Product.objects.get(name= "neuralizador gigante"), N_serial= "AB0027")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_b"), FK_Product= Product.objects.get(name= "neuralizador gigante"), N_serial= "AB0028")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_A"), FK_Product= Product.objects.get(name= "teletransportador"), N_serial= "G5S56OMCRONPC8N00532")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_b"), FK_Product= Product.objects.get(name= "teletransportador"), N_serial= "G7S56OMICIONPC9N088554")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_A"), FK_Product= Product.objects.get(name= "maquina de expreso"), N_serial= "00000000001")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_A"), FK_Product= Product.objects.get(name= "maquina de expreso"), N_serial= "00000000002")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_A"), FK_Product= Product.objects.get(name= "maquina de expreso"), N_serial= "00000000003")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_A"), FK_Product= Product.objects.get(name= "maquina de expreso"), N_serial= "00000000004")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_A"), FK_Product= Product.objects.get(name= "maquina de expreso"), N_serial= "00000000005")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_b"), FK_Product= Product.objects.get(name= "maquina de expreso"), N_serial= "00000000006")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_b"), FK_Product= Product.objects.get(name= "maquina de expreso"), N_serial= "00000000007")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_b"), FK_Product= Product.objects.get(name= "maquina de expreso"), N_serial= "00000000008")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "MNU"), FK_Zone= Zone.objects.get(name= "sector_9"), FK_Product= Product.objects.get(name= "maquina de expreso"), N_serial= "00000000009")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "MNU"), FK_Zone= Zone.objects.get(name= "sector_9"), FK_Product= Product.objects.get(name= "maquina de expreso"), N_serial= "00000000010")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_A"), FK_Product= Product.objects.get(name= "escáner para autopsias"), N_serial= "1234124")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_A"), FK_Product= Product.objects.get(name= "escáner para autopsias"), N_serial= "123QWE2")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "MNU"), FK_Zone= Zone.objects.get(name= "sector_9"), FK_Product= Product.objects.get(name= "escáner para autopsias"), N_serial= "123QWE3")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "MNU"), FK_Zone= Zone.objects.get(name= "sector_9"), FK_Product= Product.objects.get(name= "escáner para autopsias"), N_serial= "123QWE4")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "MNU"), FK_Zone= Zone.objects.get(name= "sector_9"), FK_Product= Product.objects.get(name= "escáner para autopsias"), N_serial= "123QWE5")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "MNU"), FK_Zone= Zone.objects.get(name= "sector_9"), FK_Product= Product.objects.get(name= "escáner para autopsias"), N_serial= "123QWE6")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_A"), FK_Product= Product.objects.get(name= "escaner de ADN"), N_serial= "0005480015")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "los hombres de negro"), FK_Zone= Zone.objects.get(name= "edificio_A"), FK_Product= Product.objects.get(name= "escaner de ADN"), N_serial= "0005480016")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "MNU"), FK_Zone= Zone.objects.get(name= "sector_9"), FK_Product= Product.objects.get(name= "congelador para material patogeno"), N_serial= "123QWE6")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "equipo alfa buena maravilla onda dinamita escuadron lobo"), FK_Zone= Zone.objects.get(name= "hogar_de_juan"), FK_Product= Product.objects.get(name= "Sony Trinitron"), N_serial= "DGdf5dfg54D")
+Device.objects.create(FK_Organization= Organization.objects.get(name= "equipo alfa buena maravilla onda dinamita escuadron lobo"), FK_Zone= Zone.objects.get(name= "hogar_de_juan"), FK_Product= Product.objects.get(name= "Wurlitzer 1015N"), N_serial= "DGdf5dfg54D")
+
+from dispositivos.models import Zone, Organization, Alert, Category, Product, Device, Measurement
+from decimal import Decimal
+import random
+
+# ----- Mediciones para neuralizador gigante -----
+device_neuralizador = Device.objects.get(N_serial="AB0025")
+Measurement.objects.create(FK_Device=device_neuralizador, measurement=Decimal(random.uniform(500000000.00, 1000000000.00)))
+Measurement.objects.create(FK_Device=device_neuralizador, measurement=Decimal(random.uniform(500000000.00, 1000000000.00)))
+Measurement.objects.create(FK_Device=device_neuralizador, measurement=Decimal(random.uniform(500000000.00, 1000000000.00)))
+Measurement.objects.create(FK_Device=device_neuralizador, measurement=Decimal(random.uniform(500000000.00, 1000000000.00)))
+Measurement.objects.create(FK_Device=device_neuralizador, measurement=Decimal(random.uniform(500000000.00, 1000000000.00)))
+
+# ----- Mediciones para teletransportador -----
+device_teletransportador = Device.objects.get(N_serial="G5S56OMCRONPC8N00532")
+Measurement.objects.create(FK_Device=device_teletransportador, measurement=Decimal(random.uniform(1000000.00, 1500000.00)))
+Measurement.objects.create(FK_Device=device_teletransportador, measurement=Decimal(random.uniform(1000000.00, 1500000.00)))
+Measurement.objects.create(FK_Device=device_teletransportador, measurement=Decimal(random.uniform(1000000.00, 1500000.00)))
+Measurement.objects.create(FK_Device=device_teletransportador, measurement=Decimal(random.uniform(1000000.00, 1500000.00)))
+Measurement.objects.create(FK_Device=device_teletransportador, measurement=Decimal(random.uniform(1000000.00, 1500000.00)))
+
+# ----- Mediciones para maquina de expreso (incluyendo alertas) -----
+device_expresso = Device.objects.get(N_serial="00000000001")
+Measurement.objects.create(FK_Device=device_expresso, measurement=Decimal(random.uniform(0.80, 1.40))) # Normal
+Measurement.objects.create(FK_Device=device_expresso, measurement=Decimal(random.uniform(0.80, 1.40))) # Normal
+Measurement.objects.create(FK_Device=device_expresso, measurement=Decimal(random.uniform(1.41, 1.80))) # Alerta Amarilla ⚠️
+Measurement.objects.create(FK_Device=device_expresso, measurement=Decimal(random.uniform(1.81, 2.40))) # Alerta Roja 🚨
+Measurement.objects.create(FK_Device=device_expresso, measurement=Decimal(random.uniform(0.80, 1.40))) # Normal
+
+# ----- Mediciones para escáner para autopsias -----
+device_autopsias = Device.objects.get(N_serial="1234124")
+Measurement.objects.create(FK_Device=device_autopsias, measurement=Decimal(random.uniform(5.00, 20.00)))
+Measurement.objects.create(FK_Device=device_autopsias, measurement=Decimal(random.uniform(5.00, 20.00)))
+Measurement.objects.create(FK_Device=device_autopsias, measurement=Decimal(random.uniform(5.00, 20.00)))
+Measurement.objects.create(FK_Device=device_autopsias, measurement=Decimal(random.uniform(5.00, 20.00)))
+Measurement.objects.create(FK_Device=device_autopsias, measurement=Decimal(random.uniform(5.00, 20.00)))
+
+# ----- Mediciones para escaner de ADN -----
+device_adn = Device.objects.get(N_serial="0005480015")
+Measurement.objects.create(FK_Device=device_adn, measurement=Decimal(random.uniform(0.50, 1.00)))
+Measurement.objects.create(FK_Device=device_adn, measurement=Decimal(random.uniform(0.50, 1.00)))
+Measurement.objects.create(FK_Device=device_adn, measurement=Decimal(random.uniform(0.50, 1.00)))
+Measurement.objects.create(FK_Device=device_adn, measurement=Decimal(random.uniform(0.50, 1.00)))
+Measurement.objects.create(FK_Device=device_adn, measurement=Decimal(random.uniform(0.50, 1.00)))
+
+# ----- Mediciones para congelador para material patogeno -----
+# CORREGIDO: Usando .get() con 2 filtros para ser más específico
+device_congelador = Device.objects.get(N_serial="123QWE6", FK_Product__name="congelador para material patogeno")
+Measurement.objects.create(FK_Device=device_congelador, measurement=Decimal(random.uniform(0.80, 1.70)))
+Measurement.objects.create(FK_Device=device_congelador, measurement=Decimal(random.uniform(0.80, 1.70)))
+Measurement.objects.create(FK_Device=device_congelador, measurement=Decimal(random.uniform(0.80, 1.70)))
+Measurement.objects.create(FK_Device=device_congelador, measurement=Decimal(random.uniform(0.80, 1.70)))
+Measurement.objects.create(FK_Device=device_congelador, measurement=Decimal(random.uniform(0.80, 1.70)))
+
+# ----- Mediciones para Sony Trinitron -----
+# CORREGIDO: Usando .get() con 2 filtros para ser más específico
+device_trinitron = Device.objects.get(N_serial="DGdf5dfg54D", FK_Product__name="Sony Trinitron")
+Measurement.objects.create(FK_Device=device_trinitron, measurement=Decimal(random.uniform(0.15, 0.35)))
+Measurement.objects.create(FK_Device=device_trinitron, measurement=Decimal(random.uniform(0.15, 0.35)))
+Measurement.objects.create(FK_Device=device_trinitron, measurement=Decimal(random.uniform(0.15, 0.35)))
+Measurement.objects.create(FK_Device=device_trinitron, measurement=Decimal(random.uniform(0.15, 0.35)))
+Measurement.objects.create(FK_Device=device_trinitron, measurement=Decimal(random.uniform(0.15, 0.35)))
+
+# ----- Mediciones para Wurlitzer 1015N -----
+# CORREGIDO: Usando .get() con 2 filtros para ser más específico
+device_wurlitzer = Device.objects.get(N_serial="DGdf5dfg54D", FK_Product__name="Wurlitzer 1015N")
+Measurement.objects.create(FK_Device=device_wurlitzer, measurement=Decimal(random.uniform(2.00, 2.50)))
+Measurement.objects.create(FK_Device=device_wurlitzer, measurement=Decimal(random.uniform(2.00, 2.50)))
+Measurement.objects.create(FK_Device=device_wurlitzer, measurement=Decimal(random.uniform(2.00, 2.50)))
+Measurement.objects.create(FK_Device=device_wurlitzer, measurement=Decimal(random.uniform(2.00, 2.50)))
+Measurement.objects.create(FK_Device=device_wurlitzer, measurement=Decimal(random.uniform(2.00, 2.50)))
+

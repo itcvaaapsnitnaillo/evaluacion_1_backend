@@ -1,9 +1,13 @@
+import datetime
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 from .models import Device, Alert, Measurement
 from django.http import JsonResponse
-from django.forms.models import model_to_dict
-from django.db.models import Q
+# from django.forms.models import model_to_dict
+from django.db.models import Case, When, F, Value, OuterRef, Subquery, DecimalField, Q
+# from django.db.models.functions import Coalesce
+
+
 
 # Create your views here.
 
@@ -27,7 +31,7 @@ def api_dispositivos(request):
     if datos_entrada:
         palabras_clave = datos_entrada.split()
         # query_conditions = Q(FK_Product__name__icontains=datos_entrada) | Q(FK_Product__category__icontains=datos_entrada) | Q(FK_Zone__name__icontains=datos_entrada)
-        #query_conditions = Q(FK_Product__name__icontains=datos_entrada) | Q(FK_Product__Category__name__icontains=datos_entrada) | Q(FK_Zone__name__icontains=datos_entrada)
+        # query_conditions = Q(FK_Product__name__icontains=datos_entrada) | Q(FK_Product__Category__name__icontains=datos_entrada) | Q(FK_Zone__name__icontains=datos_entrada)
         for palabra in palabras_clave:
             dispositivos_queryset = dispositivos_queryset.filter(
                 Q(FK_Product__name__icontains=palabra) | 
@@ -57,36 +61,23 @@ def api_dispositivos(request):
     # Devuelve los datos en formato JSON
     return JsonResponse(dispositivo_de_salida, safe=False)
 
+
 @login_required
 def alertas(request):
     organization = request.user.profile.organization
-    dispositivos_queryset = Device.objects.filter(FK_Organization=organization)
-    
-    dispositivo_de_salida = []
-    
-    for dispositivo in dispositivos_queryset:
-        ultima_medicion = None
-        try:
-            mediciones_del_dispositivo = dispositivo.measurement_set.filter(FK_Device=dispositivo)
-            ultima_medicion = mediciones_del_dispositivo.latest('timestamp')
-        except Measurement.DoesNotExist:
-            ultima_medicion = None
-        
-        alerta_activa = "No hay alertas"
-        if ultima_medicion:
-            for alerta in dispositivo.FK_Product.alerts.all():
-                if ultima_medicion.value >= alerta.min_value and ultima_medicion.value <= alerta.max_value:
-                    alerta_activa = alerta.message
-                    break  
+    fecha_medicion = datetime.datetime.now() - datetime.timedelta(days=7)
+    datos = []
+    mediciones_de_la_organisacion = Measurement.objects.filter(FK_Device__FK_Organization = organization, date__gt = fecha_medicion).prefetch_related('FK_Device__FK_Product__alert_set')
 
-        dispositivo_de_salida.append({
-            "id": dispositivo.pk,
-            "nombre": dispositivo.FK_Product.name,
-            "N_serie": dispositivo.N_serial,
-            "estado_alerta": alerta_activa
-        })
-        
-    return JsonResponse(dispositivo_de_salida, safe=False)
+    for medicion in mediciones_de_la_organisacion:
+        for a in medicion.FK_Device.FK_Product.alert_set.all():
+            if medicion.measurement >= a.min and medicion.measurement <= a.max:
+                datos.append({"empresa": medicion.FK_Device.FK_Organization.name, "producto": medicion.FK_Device.FK_Product.name, "medida": medicion.measurement,"mensaje": a.message, "max": a.max, "min": a.min})
+                break
+    return JsonResponse(datos, safe=False)
+
+
+    
 
 """
 @login_required
