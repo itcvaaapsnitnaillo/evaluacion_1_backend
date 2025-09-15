@@ -128,4 +128,10 @@ STATICFILES_DIRS = [
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = 'accounts/login/'
-LOGIN_REDIRECT_URL = '/dispositivos/'
+#LOGIN_REDIRECT_URL = '../../dispositivos/lista_dispositivos.html'
+# LOGIN_REDIRECT_URL = 'dispositivos:lista_dispositivos.html'
+# LOGIN_REDIRECT_URL = '/dispositivos/lista-dispositivos/'
+LOGIN_REDIRECT_URL = '/lista-dispositivos/'
+
+
+#C:\Users\Administrator\Desktop\evaluacion_1\templates\dispositivos\lista_dispositivos.html

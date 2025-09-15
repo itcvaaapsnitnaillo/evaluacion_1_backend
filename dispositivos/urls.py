@@ -18,10 +18,15 @@ Including another URLconf
 from django.urls import path, include
 from . import views
 
+app_name = 'dispositivos'
+
 urlpatterns = [
 
-    path('dispositivos/', views.lista_dispositivos, name='lista_dispositivos'),
+    path('api/dispositivos_sin_filtrar/', views.api_dispositivos_all, name='lista_sin_filtrar_dispositivos'),
     path('api/dispositivos/', views.api_dispositivos, name= 'lista_filtrada_dispositivos'),
     path('api/alertas/', views.alertas, name='alertas'),
+
+    path('lista-dispositivos/', views.lista_dispositivos, name='lista_dispositivos_html'),
+
 
 ]

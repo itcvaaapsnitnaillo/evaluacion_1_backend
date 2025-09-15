@@ -1,7 +1,45 @@
+console.log("C:/Users/Administrator/Desktop/evaluacion_1/dispositivos/static/dispositivos/control_listas.js")
 const buscador_productos = document.querySelector("#buscador_productos")
 const catalogo= document.querySelector("#catalogo_de_productos")
 
+function rellenar_tabla(datos){
+  let tabla = ''
+  catalogo.innerHTML = ''
+  
+        datos.forEach(dato => {
+            tabla = tabla + `<tr>
+                                <td>${dato.nombre}</td>
+                                <td>${dato.N_serie}</td>
+                                <td>${dato.zona}</td>
 
+                            </tr>`
+          })
+}
+
+function buscar_todos_los_producto(){
+    /*const url = 'http://dispositivos/'*/
+    const url = "api/dispositivos_sin_filtrar/"
+    fetch(url)
+    .then(respuesta => {
+        if(!respuesta.ok){
+          throw new Error (" :( ")
+        }
+        return respuesta.json()
+    })
+    .then(datos => {
+      
+      rellenar_tabla(datos)
+    })
+}
+
+
+buscador_productos()
+
+/** buscador_productos() */
+
+
+
+/*
 function buscar_productos(query){
     fetch(`/dispositivos/api/?q=${query}`)
     .then(response =>{
@@ -51,3 +89,4 @@ fetch(url)
     });}
 
     mostrar_alertas()
+    */
