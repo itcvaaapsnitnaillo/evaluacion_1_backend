@@ -3,22 +3,23 @@ const buscador_productos = document.querySelector("#buscador_productos")
 const catalogo= document.querySelector("#catalogo_de_productos")
 
 function rellenar_tabla(datos){
+  console.log(datos)
   let tabla = ''
   catalogo.innerHTML = ''
   
-        datos.forEach(dato => {
-            tabla = tabla + `<tr>
-                                <td>${dato.nombre}</td>
-                                <td>${dato.N_serie}</td>
-                                <td>${dato.zona}</td>
-
-                            </tr>`
-          })
+  datos.forEach(dato => {
+  tabla = tabla + `<tr>
+    <td>${dato.nombre}</td>
+    <td>${dato.N_serie}</td>
+    <td>${dato.zona}</td>
+    </tr>`
+    })
+  catalogo.innerHTML = tabla
 }
 
 function buscar_todos_los_producto(){
     /*const url = 'http://dispositivos/'*/
-    const url = "api/dispositivos_sin_filtrar/"
+    const url = "http://127.0.0.1:8000/api/dispositivos_sin_filtrar/"
     fetch(url)
     .then(respuesta => {
         if(!respuesta.ok){
@@ -27,15 +28,14 @@ function buscar_todos_los_producto(){
         return respuesta.json()
     })
     .then(datos => {
-      
       rellenar_tabla(datos)
+      //rellenar_tabla(JSON.parse(datos))
     })
 }
 
 
-buscador_productos()
+buscar_todos_los_producto()
 
-/** buscador_productos() */
 
 
 

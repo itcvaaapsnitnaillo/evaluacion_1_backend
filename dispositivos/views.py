@@ -19,8 +19,14 @@ def lista_dispositivos(request):
 def api_dispositivos_all(request):
     organization = request.user.profile.organization
     dispositivos = Device.objects.filter(FK_Organization=organization)
-    datos = serializers.serialize("json", dispositivos)
-    # return render(request, 'dispositivos/lista_dispositivos.html', datos)
+    datos = []
+    for d in dispositivos:
+        datos.append({"N_serie": d.N_serial,
+                      "nombre": d.FK_Product.name,
+                      "zona": d.FK_Zone.name
+                      })
+
+    #datos = serializers.serialize("json", dispositivos)
     return JsonResponse(datos, safe=False)
 
 
