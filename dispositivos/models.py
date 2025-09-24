@@ -52,9 +52,9 @@ class Device(models.Model):
     FK_Zone = models.ForeignKey(Zone, on_delete = models.CASCADE)
     FK_Product = models.ForeignKey(Product, on_delete = models.CASCADE)
     N_serial = models.CharField(max_length=20)
-    crate_at = models.DateField(auto_now_add= True) # auto_now_Add es para que se actualise la fecha solo cuando se crea
-    update_at = models.DateField(auto_now= True) # auto_now es para que se actualise la fecha cada ves que se actualisa el registro
-    deleted_at = models.DateField(null= True, blank= True) # null es para que pueda ser null y blanck para que pueda dejarse en blanco en el formulario
+    crate_at = models.DateTimeField(auto_now_add= True) # auto_now_Add es para que se actualise la fecha solo cuando se crea
+    update_at = models.DateTimeField(auto_now= True) # auto_now es para que se actualise la fecha cada ves que se actualisa el registro
+    deleted_at = models.DateTimeField(null= True, blank= True) # null es para que pueda ser null y blanck para que pueda dejarse en blanco en el formulario
 
     def __str__(self):
         datos = (f"{self.pk}\n"
@@ -65,7 +65,7 @@ class Device(models.Model):
 class Measurement(models.Model):
     FK_Device = models.ForeignKey(Device, on_delete= models.CASCADE)
     measurement = models.DecimalField(max_digits=20, decimal_places=2)
-    date = models.DateField(auto_now_add= True)
+    date = models.DateTimeField(auto_now_add= True)
 
     def __str__(self):
         datos = f"empresa: {self.FK_Device.FK_Organization.name}   -   {self.measurement}\n"
@@ -74,7 +74,7 @@ class Measurement(models.Model):
 
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-    organization = models.ForeignKey(Organization, on_delete=models.CASCADE)
+    organization = models.ForeignKey(Organization, on_delete=models.CASCADE, null=True, blank=True)
 
     def __str__(self):
         datos = (f"Perfil de {self.user.username}\n"
