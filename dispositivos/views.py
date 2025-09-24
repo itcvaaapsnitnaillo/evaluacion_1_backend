@@ -37,22 +37,21 @@ def api_dispositivos(request):
     
     datos_entrada = request.GET.get('q', '')
 
-    # La variable se inicializa aquí, fuera de cualquier 'if'
     dispositivo_de_salida = [] 
 
-    # Filtra los dispositivos si hay un término de búsqueda
+    # si llego algo se pasa
     if datos_entrada:
-        palabras_clave = datos_entrada.split()
-        for palabra in palabras_clave:
+        palabras_clave = datos_entrada.split() # separamos las palabras 
+        for palabra in palabras_clave: # anidamos una consulta por cada palabra 
             dispositivos_queryset = dispositivos_queryset.filter(
                 Q(FK_Product__name__icontains=palabra) | 
                 Q(FK_Product__Category__name__icontains=palabra) | 
-                Q(FK_Zone__name__icontains=palabra)
+                Q(FK_Zone__name__icontains=palabra) |
+                Q(N_serial__icontains=palabra)
             )
 
-    # Ahora, esta parte del código se ejecutará siempre
-    for dispositivo in dispositivos_queryset:
-        categorias_del_producto = [cat.name for cat in dispositivo.FK_Product.Category.all()]
+    for dispositivo in dispositivos_queryset.distinct():
+        categorias_del_producto = [cat.name for cat in dispositivo.FK_Product.Category.all()] # lista de comprecion aqui extraemos todas las categorias de productos y recorremos introducinedolas en cat para luego extraerles el cat.name y que quede todo en la lista 
         
         dispositivo_de_salida.append({
             "nombre": dispositivo.FK_Product.name,
@@ -62,7 +61,6 @@ def api_dispositivos(request):
             "zona": dispositivo.FK_Zone.name
         })
     
-    # Devuelve los datos en formato JSON
     return JsonResponse(dispositivo_de_salida, safe=False)
 
 @login_required

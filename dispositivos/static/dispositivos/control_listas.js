@@ -3,7 +3,7 @@ const buscador_productos = document.querySelector("#buscador_productos")
 const catalogo= document.querySelector("#catalogo_de_productos")
 
 function rellenar_tabla(datos){
-  console.log(datos)
+  //console.log(datos)
   let tabla = ''
   catalogo.innerHTML = ''
   
@@ -19,7 +19,8 @@ function rellenar_tabla(datos){
 
 function buscar_todos_los_producto(){
     /*const url = 'http://dispositivos/'*/
-    const url = "http://127.0.0.1:8000/api/dispositivos_sin_filtrar/"
+    //const url = "http://127.0.0.1:8000/api/dispositivos_sin_filtrar/"
+    const url = "/api/dispositivos_sin_filtrar/"
     fetch(url)
     .then(respuesta => {
         if(!respuesta.ok){
@@ -33,8 +34,24 @@ function buscar_todos_los_producto(){
     })
 }
 
-
 buscar_todos_los_producto()
+
+buscador_productos.addEventListener('input', function(){
+  console.log(this.value)
+  const url = "/api/dispositivos/"
+  fetch(`${url}?q=${this.value}`)
+  .then(respuesta => {
+    if (!respuesta.ok){
+          //throw new Error ("falla en buscador_productos.addEventListener;  funcion encargada de buscar elementos filtrados")
+        throw respuesta;
+    }
+    return respuesta.json()
+  })
+  .then(dato => {
+    console.log(dato)
+    rellenar_tabla(dato)
+  })
+})
 
 
 
