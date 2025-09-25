@@ -988,8 +988,8 @@
     "pk": 17,
     "fields": {
       "FK_Device": 17,
-      "measurement": 12.5,
-      "date": "2025-09-15T14:56:58.337Z"
+      "measurement": 30.5,
+      "date": "2025-09-20T14:56:58.337Z"
     }
   },
   {
@@ -997,8 +997,8 @@
     "pk": 18,
     "fields": {
       "FK_Device": 17,
-      "measurement": 12.5,
-      "date": "2025-09-15T14:56:58.337Z"
+      "measurement": 29.5,
+      "date": "2025-09-23T14:56:58.337Z"
     }
   },
   {
