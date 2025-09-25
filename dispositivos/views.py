@@ -63,20 +63,40 @@ def api_dispositivos(request):
     
     return JsonResponse(dispositivo_de_salida, safe=False)
 
+
+
 @login_required
 def alertas(request):
     organization = request.user.profile.organization
     fecha_medicion = datetime.datetime.now() - datetime.timedelta(days=7)
     datos = []
     mediciones_de_la_organisacion = Measurement.objects.filter(FK_Device__FK_Organization = organization, date__gt = fecha_medicion).prefetch_related('FK_Device__FK_Product__alert_set')
-
+    # mediciones_de_la_organisacion = Measurement.objects.filter(FK_Device__FK_Organization = organization).prefetch_related('FK_Device__FK_Product__alert_set')
+   
+    m = (f"las mediciones de la organicasion son "
+         f"{mediciones_de_la_organisacion}")
+    print(m)
     for medicion in mediciones_de_la_organisacion:
         for a in medicion.FK_Device.FK_Product.alert_set.all():
             if medicion.measurement >= a.min and medicion.measurement <= a.max:
-                datos.append({"empresa": medicion.FK_Device.FK_Organization.name, "producto": medicion.FK_Device.FK_Product.name, "medida": medicion.measurement,"mensaje": a.message, "max": a.max, "min": a.min})
+                datos.append({"empresa": medicion.FK_Device.FK_Organization.name, "producto": medicion.FK_Device.FK_Product.name,"n_serie": medicion.FK_Device.N_serial ,"medida": medicion.measurement,"mensaje": a.message,"fecha": medicion.date, "max": a.max, "min": a.min})
                 break
+    # datos = {"datos": "arroz"}
     return JsonResponse(datos, safe=False)
 
+@login_required
+def mediciones(request):
+    oraganisacion = request.user.profile.organization
+    datos = []
+    mediciones = Measurement.objects.filter(FK_Device__FK_Organization = oraganisacion)
+    for m in mediciones:
+        datos.append({
+            "producto": m.FK_Device.FK_Product.name,
+            "n_serie": m.FK_Device.N_serial,
+            "medicion": m.measurement,
+            "fecha": m.date
+        })
+    return JsonResponse(datos, safe=False)
 
     
 

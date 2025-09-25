@@ -1,11 +1,13 @@
 console.log("C:/Users/Administrator/Desktop/evaluacion_1/dispositivos/static/dispositivos/control_listas.js")
 const buscador_productos = document.querySelector("#buscador_productos")
-const catalogo= document.querySelector("#catalogo_de_productos")
+const catalogo_productos = document.querySelector("#catalogo_de_productos")
+const catalogo_alertas = document.querySelector("#listado_de_alertas_semanal")
+const catalogo_mediciones = document.querySelector("#listado_de_mediciones")
 
 function rellenar_tabla(datos){
   //console.log(datos)
   let tabla = ''
-  catalogo.innerHTML = ''
+  catalogo_productos.innerHTML = ''
   
   datos.forEach(dato => {
   tabla = tabla + `<tr>
@@ -14,7 +16,7 @@ function rellenar_tabla(datos){
     <td>${dato.zona}</td>
     </tr>`
     })
-  catalogo.innerHTML = tabla
+  catalogo_productos.innerHTML = tabla
 }
 
 function buscar_todos_los_producto(){
@@ -37,7 +39,6 @@ function buscar_todos_los_producto(){
 buscar_todos_los_producto()
 
 buscador_productos.addEventListener('input', function(){
-  console.log(this.value)
   const url = "/api/dispositivos/"
   fetch(`${url}?q=${this.value}`)
   .then(respuesta => {
@@ -48,13 +49,71 @@ buscador_productos.addEventListener('input', function(){
     return respuesta.json()
   })
   .then(dato => {
-    console.log(dato)
     rellenar_tabla(dato)
   })
 })
 
 
+function rescatar_alertas(){
+  const url = "/api/alertas/"
+  fetch(url)
 
+  .then(respuesta =>{
+    if (!respuesta.ok){
+      throw respuesta;
+    }
+    return respuesta.json()
+  })
+
+  .then(datos => {
+  
+    let tabla = ''
+    catalogo_alertas.innerHTML = ''
+  
+    datos.forEach(dato => {
+    tabla = tabla + `<tr>
+      <td>${dato.producto}</td>
+      <td>${dato.n_serie}</td>
+      <td>${dato.mensaje}</td>
+      <td>${dato.medida}</td>
+      </tr>`
+    })
+  catalogo_alertas.innerHTML = tabla
+
+  })
+}
+
+rescatar_alertas()
+
+function rescatar_mediciones(){
+const url = "/api/lista_mediciones"
+
+fetch(url)
+
+.then(respuesta => {
+  if(!respuesta.ok){
+    throw respuesta
+  }
+  return respuesta.json()
+})
+
+.then(datos => {
+  let tabla = ''
+    catalogo_mediciones.innerHTML = ''
+  
+    datos.forEach(dato => {
+    tabla = tabla + `<tr>
+      <td>${dato.producto}</td>
+      <td>${dato.n_serie}</td>
+      <td>${dato.medicion}</td>
+      <td>${dato.fecha}</td>
+      </tr>`
+    })
+  catalogo_mediciones.innerHTML = tabla
+})
+}
+
+rescatar_mediciones()
 
 /*
 function buscar_productos(query){

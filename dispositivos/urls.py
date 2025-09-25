@@ -25,6 +25,7 @@ urlpatterns = [
     path('api/dispositivos_sin_filtrar/', views.api_dispositivos_all, name='lista_sin_filtrar_dispositivos'),
     path('api/dispositivos/', views.api_dispositivos, name= 'lista_filtrada_dispositivos'),
     path('api/alertas/', views.alertas, name='alertas'),
+    path('api/lista_mediciones', views.mediciones, name = 'lista_de_mediciones'),
 
     path('lista-dispositivos/', views.lista_dispositivos, name='lista_dispositivos_html'),
 
