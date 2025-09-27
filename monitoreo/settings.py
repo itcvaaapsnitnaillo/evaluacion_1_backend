@@ -74,13 +74,25 @@ WSGI_APPLICATION = 'monitoreo.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+"""
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-
+"""
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql', # aqui va django.db.backends acompañado del donde va la base de datos
+        'NAME': 'ecoenergy', # este es el nombre de la base de datos
+        'USER': 'root', # el usuario con el que vas a entrar 
+        'PASSWORD': 'root', # la clave del usuario
+        'HOST': '127.0.0.1', # aqui va la ip y esa que puse es la del localhots 
+        'PORT': '3306', # el cuerto por donde mysql habla y el 3306 es el que usa por defecto
+        'OPTIONS': {'init_command': "SET sql_mode='STRICT_TRANS_TABLES'"} # no tengo idea pero algo se rompio y la ia lo puso(dice que es para que a los gringos no les den emorroides con la "ñ")
+    }
+}
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
