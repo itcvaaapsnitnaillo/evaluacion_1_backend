@@ -10,7 +10,7 @@ class Zone(models.Model):
         return datos
 
 class Organization(models.Model):
-    name = models.CharField(max_length = 30)
+    name = models.CharField(max_length = 100)
 
     def __str__(self):
         datos = f"organisacion: {self.name}\n****************\n"
@@ -51,7 +51,7 @@ class Device(models.Model):
     FK_Organization = models.ForeignKey(Organization, on_delete=models.CASCADE)
     FK_Zone = models.ForeignKey(Zone, on_delete = models.CASCADE)
     FK_Product = models.ForeignKey(Product, on_delete = models.CASCADE)
-    N_serial = models.CharField(max_length=20)
+    N_serial = models.CharField(max_length=100)
     crate_at = models.DateTimeField(auto_now_add= True) # auto_now_Add es para que se actualise la fecha solo cuando se crea
     update_at = models.DateTimeField(auto_now= True) # auto_now es para que se actualise la fecha cada ves que se actualisa el registro
     deleted_at = models.DateTimeField(null= True, blank= True) # null es para que pueda ser null y blanck para que pueda dejarse en blanco en el formulario
