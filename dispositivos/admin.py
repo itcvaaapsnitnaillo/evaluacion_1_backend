@@ -6,23 +6,26 @@ from .models import Device, Product, Organization, Profile,Zone,Category,Measure
 class Device_admin(admin.ModelAdmin):
     list_display = ("FK_Product__name", "N_serial", "FK_Zone__name")
     search_fields = ("FK_Product__name","N_serial")
-    list_filter = ("FK_Zone__name","FK_Organization__name", "FK_Product__Category__name")
+    list_filter = ("FK_Zone","FK_Organization", "FK_Product__Category")
     ordering = ("FK_Product__name","FK_Zone__name")
+    list_select_related = ("FK_Product","FK_Zone","FK_Organization")
     
     
 @admin.register(Profile)
 class Profile_admin(admin.ModelAdmin):
     list_display = ("user","organization__name")
     search_fields = ("organization__name", "user__username")
-    list_filter = ("organization__name",)
+    list_filter = ("organization",)
     ordering = ("user", "organization__name")
+    list_select_related = ("organization",)
 
 @admin.register(Product)
 class Product_admin(admin.ModelAdmin):
     list_display = ("name", "Product_Category", "Product_alert")
     search_fields = ("name", "Category__name")
-    list_filter = ("Category__name",)
+    list_filter = ("Category",)
     ordering = ("name",)
+    # list_select_related = ("Category",)
 
     def Product_Category(self, obj):
         categorias = []
@@ -49,6 +52,8 @@ class Zone_admin(admin.ModelAdmin):
     list_display = ("name","Organization_Zone")
     search_fields = ("name",)
     ordering = ("name",)
+    #list_select_related = ("Organization",)
+    
 
     def Organization_Zone(self, obj):
         producto = Device.objects.filter(FK_Zone = obj).first().FK_Organization.name
@@ -62,9 +67,11 @@ class Category_admin(admin.ModelAdmin):
 
 @admin.register(Measurement)
 class Measurement_admin(admin.ModelAdmin):
-    list_display = ("FK_Device__FK_Product__name", "measurement", "date", "alertas")
-    search_fields = ("FK_Device_FK_Product_name", "measurement", "date", )
-    ordering = ("-date", "FK_Device__FK_Product__name")
+    list_display = ("FK_Device__FK_Product__name", "FK_Device__N_serial", "measurement", "date", "alertas")
+    search_fields = ("FK_Device__FK_Product_name", "measurement", "date", )
+    list_filter = ("FK_Device__FK_Product", "FK_Device")
+    ordering = ("-date", "FK_Device__FK_Product__name",)
+    list_select_related = ("FK_Device__FK_Product",)
     def alertas (self, obj):
         mensaje = ''
         for a in obj.FK_Device.FK_Product.alert_set.all():
@@ -82,5 +89,6 @@ class Alert_admin(admin.ModelAdmin):
     search_fields = ("FK_product__name", "message")
     list_filter = ("message",)
     ordering = ("FK_product__name", "message")
+    list_select_related = ("FK_product",)
     def rangos (self, obj):
         return f" rango (desde {obj.min}KW asta los {obj.max}KW)"
