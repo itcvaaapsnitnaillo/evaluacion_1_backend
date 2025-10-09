@@ -1,19 +1,19 @@
 from django.db import models
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User, Group
 
 # Create your models here.
 class Zone(models.Model):
     name = models.CharField(max_length = 30)
 
     def __str__(self):
-        datos = f"zona: {self.name}\n\n****************\n"
+        datos = f"{self.name}"
         return datos
 
 class Organization(models.Model):
     name = models.CharField(max_length = 100)
 
     def __str__(self):
-        datos = f"organisacion: {self.name}\n****************\n"
+        datos = f"{self.name}"
         return datos
 
 
@@ -21,7 +21,7 @@ class Category(models.Model):
     name = models.CharField(max_length= 30)
 
     def __str__(self):
-        datos = f"categoria: {self.name}\n****************\n"
+        datos = f"{self.name}"
         return datos
 
 class Product(models.Model):
@@ -29,7 +29,7 @@ class Product(models.Model):
     name = models.CharField(max_length= 50)
 
     def __str__(self):
-        datos = f"producto: {self.name}\n****************\n"
+        datos = f"{self.name}"
         return datos
 
 class Alert(models.Model):
@@ -57,9 +57,7 @@ class Device(models.Model):
     deleted_at = models.DateTimeField(null= True, blank= True) # null es para que pueda ser null y blanck para que pueda dejarse en blanco en el formulario
 
     def __str__(self):
-        datos = (f"{self.pk}\n"
-                 f"N°serie: {self.N_serial}\n"
-                 f"producto: {self.FK_Product.name}\n\n****************\n")
+        datos = f"{self.FK_Product.name}: {self.N_serial}"
         return datos
 
 class Measurement(models.Model):
@@ -70,9 +68,18 @@ class Measurement(models.Model):
     def __str__(self):
         datos = f"empresa: {self.FK_Device.FK_Organization.name}   -   {self.measurement}\n"
         return datos
+    
+class Group(models.Model):
+    name = models.CharField(max_length=100)
+    permissions_view = models.BooleanField(default=False)
+    permissions_add = models.BooleanField(default=False)
+    permissions_change = models.BooleanField(default=False)
+    permissions_deleted = models.BooleanField(default=False)
+
 
 
 class Profile(models.Model):
+    Group = models.ManyToManyField(Group)
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     organization = models.ForeignKey(Organization, on_delete=models.CASCADE, null=True, blank=True)
 

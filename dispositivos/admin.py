@@ -1,7 +1,26 @@
 from django.contrib import admin
 from .models import Device, Product, Organization, Profile,Zone,Category,Measurement, Alert
+from django.utils import timezone
 
-# Register your models here.
+
+# clase inline ---------------------------------
+
+class Product_Alert_Inline(admin.TabularInline):
+    model = Alert
+    fields = ("message", "min", "max")
+
+class Category_Product_Inline(admin.TabularInline):
+    model = Product
+    fields = ("name",)
+
+
+class Organization_Profile_Inline(admin.TabularInline):
+    model = Profile
+    fields = ("user",)
+
+
+
+# modelos   ------------------------------------
 @admin.register(Device)
 class Device_admin(admin.ModelAdmin):
     list_display = ("FK_Product__name", "N_serial", "FK_Zone__name")
@@ -9,6 +28,11 @@ class Device_admin(admin.ModelAdmin):
     list_filter = ("FK_Zone","FK_Organization", "FK_Product__Category")
     ordering = ("FK_Product__name","FK_Zone__name")
     list_select_related = ("FK_Product","FK_Zone","FK_Organization")
+
+    @admin.action(description= "desactivar productos")
+    def desactivar(self, request, queryset):
+        queryset.update(deleted_at = timezone.now())
+
     
     
 @admin.register(Profile)
@@ -19,12 +43,15 @@ class Profile_admin(admin.ModelAdmin):
     ordering = ("user", "organization__name")
     list_select_related = ("organization",)
 
+
+
 @admin.register(Product)
 class Product_admin(admin.ModelAdmin):
     list_display = ("name", "Product_Category", "Product_alert")
     search_fields = ("name", "Category__name")
     list_filter = ("Category",)
     ordering = ("name",)
+    inlines = [Product_Alert_Inline]
     # list_select_related = ("Category",)
 
     def Product_Category(self, obj):
@@ -46,6 +73,7 @@ class Organization_admin(admin.ModelAdmin):
     list_display = ("name",)
     search_fields = ("name",)
     ordering = ("name",)
+    inlines = [Organization_Profile_Inline]
 
 @admin.register(Zone)
 class Zone_admin(admin.ModelAdmin):
@@ -63,6 +91,7 @@ class Zone_admin(admin.ModelAdmin):
 class Category_admin(admin.ModelAdmin):
     list_display = ("name",)
     search_fields = ("name",)
+    inlines = [Category_Product_Inline]
 
 
 @admin.register(Measurement)
@@ -72,6 +101,8 @@ class Measurement_admin(admin.ModelAdmin):
     list_filter = ("FK_Device__FK_Product", "FK_Device")
     ordering = ("-date", "FK_Device__FK_Product__name",)
     list_select_related = ("FK_Device__FK_Product",)
+
+
     def alertas (self, obj):
         mensaje = ''
         for a in obj.FK_Device.FK_Product.alert_set.all():
