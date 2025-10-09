@@ -116,6 +116,7 @@ fetch(url)
 rescatar_mediciones()
 
 /*
+
 function buscar_productos(query){
     fetch(`/dispositivos/api/?q=${query}`)
     .then(response =>{
