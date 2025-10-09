@@ -123,3 +123,5 @@ class Alert_admin(admin.ModelAdmin):
     list_select_related = ("FK_product",)
     def rangos (self, obj):
         return f" rango (desde {obj.min}KW asta los {obj.max}KW)"
+    
+#a
