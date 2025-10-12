@@ -8,11 +8,11 @@ from django.utils import timezone
 class Product_Alert_Inline(admin.TabularInline):
     model = Alert
     fields = ("message", "min", "max")
-
+"""
 class Category_Product_Inline(admin.TabularInline):
     model = Product
     fields = ("name",)
-
+"""
 
 class Organization_Profile_Inline(admin.TabularInline):
     model = Profile
@@ -91,7 +91,7 @@ class Zone_admin(admin.ModelAdmin):
 class Category_admin(admin.ModelAdmin):
     list_display = ("name",)
     search_fields = ("name",)
-    inlines = [Category_Product_Inline]
+    # inlines = [Category_Product_Inline]
 
 
 @admin.register(Measurement)
